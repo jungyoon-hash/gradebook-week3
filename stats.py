@@ -1,0 +1,13 @@
+import math
+def calculate_variance(scores):
+    avg=sum(scores.values())/len(scores)
+    return sum((s-avg)**2 for s in scores.values())/len(scores)
+def calculate_stddev(scores):
+    return math.sqrt(calculate_variance(scores))
+def print_stats(scores):
+    print("\n"+"="*30)
+    print("     통계 정보")
+    print("="*30)
+    print(f"  분산:     {calculate_variance(scores):>8.2f}")
+    print(f"   표준편차:  {calculate_stddev(scores):>8.2f}")
+    print("="*30)
